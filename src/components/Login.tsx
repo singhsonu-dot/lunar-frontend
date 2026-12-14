@@ -95,8 +95,8 @@ export function Login({ onLogin, onNavigateToSignUp, onNavigateToForgotPassword 
     }
 
     return (
-        <main className="min-h-screen grid place-items-center bg-zinc-950 text-zinc-50 px-6 py-10">
-            <form onSubmit={handleLogin} className="w-full max-w-md space-y-5">
+        <main className="min-h-screen w-full overflow-x-hidden grid place-items-center bg-zinc-950 text-zinc-50 px-4 py-10">
+            <form onSubmit={handleLogin} className="w-full min-w-0 max-w-md space-y-5">
                 <div className="space-y-2">
                     <h1 className="text-3xl font-semibold tracking-tight">
                         lunar <span className="text-rose-500">.</span>
@@ -112,14 +112,14 @@ export function Login({ onLogin, onNavigateToSignUp, onNavigateToForgotPassword 
                         <span className="text-sm text-zinc-300">Email Address</span>
 
                         <input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com"
-                        className="w-full rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm outline-none transition focus:border-rose-500"/>
+                        className="block w-full min-w-0 rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm outline-none transition focus:border-rose-500"/>
                     </label>
 
                     <label className="block space-y-2">
                         <span className="text-sm text-zinc-300">Password</span>
 
                         <input type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter your password"
-                        className="w-full rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm outline-none transition focus:border-rose-500"/>
+                        className="block w-full min-w-0 rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm outline-none transition focus:border-rose-500"/>
                     </label>
 
                     <div className="flex justify-end">
@@ -144,9 +144,9 @@ export function Login({ onLogin, onNavigateToSignUp, onNavigateToForgotPassword 
                     <span className="h-px flex-1 bg-zinc-800"/>
                 </div>
 
-                <div className="flex justify-center">
+                <div className="flex w-full min-w-0 justify-center overflow-hidden">
                     <GoogleLogin onSuccess={handleGoogleSuccess} onError={() => setError('Google sign-in was cancelled or failed. Please try again.')}
-                    theme="filled_black" shape="rectangular" text="continue_with" width="384"/>
+                    theme="filled_black" shape="rectangular" text="continue_with" width="280"/>
                 </div>
 
                 <p className="text-center text-sm text-zinc-400">
