@@ -168,7 +168,7 @@ export function SignUp({ onSignUp, onNavigateToLogin }: SignUpProps) {
                 <p className="text-center text-sm text-zinc-400">
                     Already have an account?{' '}
                     <button type="button" onClick={onNavigateToLogin} className="font-medium text-rose-400 transition hover:text-rose-300">
-                        Sign in 
+                        Login   
                     </button>
                 </p>
             </form>
