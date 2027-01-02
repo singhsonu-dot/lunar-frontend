@@ -1,75 +1,124 @@
-# React + TypeScript + Vite
+# Lunar — AI Workspace
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Lunar is a full-stack AI workspace application designed to help users interact with AI, manage conversations, and organize their work in one place.
 
-Currently, two official plugins are available:
+It provides an authenticated workspace where users can create workspaces, interact with AI, access chat history, and save important conversations.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Live Application
 
-## React Compiler
+**Live Demo:** https://lunar-frontend-theta.vercel.app/
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- **Email Authentication** — Register and log in using email and password.
+- **Google Sign-In** — Authenticate using Google.
+- **AI Conversations** — Interact with Google's Gemini AI.
+- **Workspaces** — Organize conversations into personal workspaces.
+- **Chat History** — Access previous conversations.
+- **Saved Conversations** — Save important conversations for later.
+- **File Uploads** — Upload supported images and documents for AI processing.
+- **Responsive UI** — Interface designed for desktop and mobile devices.
+- **Protected Dashboard** — Authenticated access to the workspace.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Screenshots
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Login
+![Lunar Login](pictures/login.png)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Dashboard
+![Lunar Dashboard](pictures/dashboard.png)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### AI Conversation
+![AI Conversation](pictures/ai-chat.png)
 
+### Chat History
+![Chat History](pictures/chat-history.png)
+
+### File Upload
+![File Upload](pictures/file-upload.png)
+
+### AI File Response
+![AI File Response](pictures/ai-file-response.png)
+
+### Profile & Settings
+![Profile Settings](pictures/profile-setting.png)
+
+## Tech Stack
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- Socket.IO Client
+- Google Identity Services
+
+## Backend
+
+Lunar Frontend communicates with a separate backend service that handles authentication, database operations, AI processing, and other application functionality.
+
+- **Backend Repository:** https://github.com/singhsonu-dot/lunar-backend
+- **Backend API:** https://lunar-backend-sq8m.onrender.com
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/singhsonu-dot/lunar-frontend.git
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Navigate to the project directory:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+cd lunar-frontend
 ```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+### Environment Variables
+
+Create a `.env` file in the project root:
+
+```env
+VITE_API_URL=http://localhost:5000
+VITE_GOOGLE_CLIENT_ID=976578078526-fek91s1jpgmmovqc3lgb9ldknmikv59d.apps.googleusercontent.com
+```
+
+### Run Development Server
+
+```bash
+npm run dev
+```
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+## Deployment
+
+The frontend is deployed on Vercel.
+
+**Live URL:** https://lunar-frontend-theta.vercel.app/
+
+## Related Repository
+
+- [Lunar Backend](https://github.com/singhsonu-dot/lunar-backend)
+
+---
+
+Built as an independent full-stack AI application project.
